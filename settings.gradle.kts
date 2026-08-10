@@ -21,3 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "MAD_2026_Final_Exam"
 include(":app")
+ 
