@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MAD_2026_Final_Exam">
         <activity
-            android:name=".settingsActivity"
+            android:name=".SettingsActivity"
             android:exported="false" />
         <activity
             android:name=".MainActivity"
