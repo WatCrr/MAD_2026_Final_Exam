@@ -38,12 +38,16 @@ class MainActivity : AppCompatActivity() {
                     println(null)
                 }
                 else {
-                    for (hour in result) {
+                    for (hour in result.first) {
                         println(hour)
+                    }
+                    for (day in result.second) {
+                        println(day)
                     }
                 }
             }
         }
+
     }
 
 

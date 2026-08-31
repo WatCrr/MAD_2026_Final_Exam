@@ -9,7 +9,11 @@ import java.net.URL
 import java.time.LocalDateTime
 
 class WeatherRepository {
-    suspend fun getWeather( latitude: Double, longitude: Double): Result<Array<TimeWeather>> =
+    suspend fun getWeather( latitude: Double, longitude: Double):
+            Result<
+                    Pair<Array<HourWeather>,
+                         Array<DayWeather>>
+                  > =
         withContext(Dispatchers.IO) {
             try {
                 val url =
@@ -38,17 +42,33 @@ class WeatherRepository {
                 val apparentTemperatureArray = hourlyForecast.getJSONArray("apparent_temperature")
                 val windSpeedArray = hourlyForecast.getJSONArray("wind_speed_10m")
 
-                val timeWeatherArray = Array(timeArray.length()) {
+                val hourWeatherArray = Array(timeArray.length()) {
                     i: Int ->
-                    TimeWeather(
+                    HourWeather(
                         LocalDateTime.parse(timeArray.getString(i)),
                         temperatureArray.getDouble(i),
                         apparentTemperatureArray.getDouble(i),
                         windSpeedArray.getDouble(i))
                 }
 
+                val dailyForecast = response.getJSONObject("daily")
+
+                val dateArray = dailyForecast.getJSONArray("time")
+                val minTemperatureArray = dailyForecast.getJSONArray("temperature_2m_min")
+                val maxTemperatureArray = dailyForecast.getJSONArray("temperature_2m_max")
+
+                val dayWeatherArray = Array(dateArray.length()) {
+                    i: Int ->
+                    DayWeather(
+                        LocalDateTime.parse(dateArray.getString(i)),
+                        minTemperatureArray.getDouble(i),
+                        minTemperatureArray.getDouble(i))
+                }
+
+
+
                 // Wrap the successfully parsed object in a Kotlin Result.success and return it
-                Result.success(timeWeatherArray)
+                Result.success(Pair(hourWeatherArray, dayWeatherArray))
 
             } catch (e: Exception) {
                 Result.failure(e)
