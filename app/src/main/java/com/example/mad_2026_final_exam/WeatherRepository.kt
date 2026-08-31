@@ -62,7 +62,7 @@ class WeatherRepository {
                     DayWeather(
                         LocalDateTime.parse(dateArray.getString(i)),
                         minTemperatureArray.getDouble(i),
-                        minTemperatureArray.getDouble(i))
+                        maxTemperatureArray.getDouble(i))
                 }
 
 
