@@ -7,7 +7,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.content.Intent
-import android.util.Log
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -34,7 +33,15 @@ class MainActivity : AppCompatActivity() {
         tempButton.setOnClickListener {
             val weather = WeatherRepository()
             lifecycleScope.launch(Dispatchers.IO) {
-                println(weather.getWeather(44.8078,20.42294))
+                val result = weather.getWeather(44.8078,20.42294).getOrNull()
+                if (result == null) {
+                    println(null)
+                }
+                else {
+                    for (hour in result) {
+                        println(hour)
+                    }
+                }
             }
         }
     }

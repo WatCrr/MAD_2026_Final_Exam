@@ -2,12 +2,14 @@ package com.example.mad_2026_final_exam
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONObject
 import java.io.BufferedReader
 import java.net.HttpURLConnection
 import java.net.URL
+import java.time.LocalDateTime
 
 class WeatherRepository {
-    suspend fun getWeather( latitude: Double, longitude: Double): Result<String> =
+    suspend fun getWeather( latitude: Double, longitude: Double): Result<Array<TimeWeather>> =
         withContext(Dispatchers.IO) {
             try {
                 val url =
@@ -21,17 +23,32 @@ class WeatherRepository {
 
                 // Read the response stream.
                 // The .use() block ensures that the BufferedReader (and underlying stream) is automatically
-                val response = connection.inputStream
+                val response = JSONObject( connection.inputStream
                     .bufferedReader()
-                    .use(BufferedReader::readText)
+                    .use(BufferedReader::readText) )
 
                 connection.disconnect()
 
                 // Parse the raw JSON string into a Kotlin object
-                // val forecast = Forecast.fromJson(response)
+
+                val hourlyForecast = response.getJSONObject("hourly")
+
+                val timeArray = hourlyForecast.getJSONArray("time")
+                val temperatureArray = hourlyForecast.getJSONArray("temperature_2m")
+                val apparentTemperatureArray = hourlyForecast.getJSONArray("apparent_temperature")
+                val windSpeedArray = hourlyForecast.getJSONArray("wind_speed_10m")
+
+                val timeWeatherArray = Array(timeArray.length()) {
+                    i: Int ->
+                    TimeWeather(
+                        LocalDateTime.parse(timeArray.getString(i)),
+                        temperatureArray.getDouble(i),
+                        apparentTemperatureArray.getDouble(i),
+                        windSpeedArray.getDouble(i))
+                }
 
                 // Wrap the successfully parsed object in a Kotlin Result.success and return it
-                Result.success(response)
+                Result.success(timeWeatherArray)
 
             } catch (e: Exception) {
                 Result.failure(e)
