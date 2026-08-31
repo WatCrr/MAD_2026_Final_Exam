@@ -6,6 +6,8 @@
     <string name="default_pollution">P µg/m³</string>
     <string name="default_time">HH:MM</string>
 
+    <string name="default_day">Day</string>
+
     <string name="apparent_temperature">Apparent</string>
     <string name="air_quality">Air Quality</string>
     <string name="wind_speed">Wind Speed</string>
