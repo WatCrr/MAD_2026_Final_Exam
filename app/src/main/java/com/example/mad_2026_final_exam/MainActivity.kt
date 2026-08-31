@@ -34,7 +34,7 @@ class MainActivity : AppCompatActivity() {
         tempButton.setOnClickListener {
             val weather = WeatherRepository()
             lifecycleScope.launch(Dispatchers.IO) {
-                println(weather.getWeather("https://api.open-meteo.com/v1/forecast?latitude=44.8078&longitude=20.42294&daily=temperature_2m_min,temperature_2m_max&hourly=temperature_2m,apparent_temperature,wind_speed_10m"))
+                println(weather.getWeather(44.8078,20.42294))
             }
         }
     }
