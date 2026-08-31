@@ -10,11 +10,10 @@ import android.content.Intent
 import android.view.View
 import android.widget.TextView
 import androidx.lifecycle.lifecycleScope
-import androidx.transition.Visibility
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.time.LocalDateTime
-import kotlin.math.max
+import java.time.Duration
 import kotlin.math.min
 
 class MainActivity : AppCompatActivity() {
@@ -61,8 +60,7 @@ class MainActivity : AppCompatActivity() {
         val now = LocalDateTime.now()
 
         //current
-        //TODO: Replace with interpolation search
-        val currentI = 0
+        val currentI = Duration.between(hourWeather[0].time, now).toHours().toInt()
 
         findViewById<TextView>(R.id.curTempView).text = "${hourWeather[currentI].temperature}°C"
         findViewById<TextView>(R.id.curAppTempView).text = "${hourWeather[currentI].apparentTemperature}°C"
