@@ -11,6 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
+        android:padding="2sp"
         tools:layout_editor_absoluteX="1dp"
         tools:layout_editor_absoluteY="1dp">
 
@@ -18,13 +19,14 @@
             android:id="@+id/curTempView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="0°C"
+            android:text="@string/default_temperature"
             android:textAlignment="center"
             android:textSize="70sp" />
 
         <TableLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:padding="2sp">
 
             <TableRow
                 android:layout_width="match_parent"
@@ -34,19 +36,19 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Apparent" />
+                    android:text="@string/apparent_temperature" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Air Quality" />
+                    android:text="@string/air_quality" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Wind Speed" />
+                    android:text="@string/wind_speed" />
 
             </TableRow>
 
@@ -59,21 +61,21 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="0°C" />
+                    android:text="@string/default_temperature" />
 
                 <TextView
                     android:id="@+id/curPollView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="5 µg/m³" />
+                    android:text="@string/default_pollution" />
 
                 <TextView
                     android:id="@+id/curWindView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="5 km/h" />
+                    android:text="@string/default_wind" />
 
             </TableRow>
 
@@ -81,7 +83,8 @@
 
         <TableLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:padding="2sp">
 
             <TableRow
                 android:layout_width="match_parent"
@@ -92,42 +95,42 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="01.00" />
+                    android:text="@string/default_time" />
 
                 <TextView
                     android:id="@+id/nextHourHour2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="02.00" />
+                    android:text="@string/default_time" />
 
                 <TextView
                     android:id="@+id/nextHourHour3"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="03.00" />
+                    android:text="@string/default_time" />
 
                 <TextView
                     android:id="@+id/nextHourHour4"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="04.00" />
+                    android:text="@string/default_time" />
 
                 <TextView
                     android:id="@+id/nextHourHour5"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="05.00" />
+                    android:text="@string/default_time" />
 
                 <TextView
                     android:id="@+id/nextHourHour6"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="06.00" />
+                    android:text="@string/default_time" />
 
             </TableRow>
 
@@ -140,42 +143,42 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="0°C" />
+                    android:text="@string/default_temperature" />
 
                 <TextView
                     android:id="@+id/nextHourTemp2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="0°C" />
+                    android:text="@string/default_temperature" />
 
                 <TextView
                     android:id="@+id/nextHourTemp3"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="0°C" />
+                    android:text="@string/default_temperature" />
 
                 <TextView
                     android:id="@+id/nextHourTemp4"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="0°C" />
+                    android:text="@string/default_temperature" />
 
                 <TextView
                     android:id="@+id/nextHourTemp5"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="0°C" />
+                    android:text="@string/default_temperature" />
 
                 <TextView
                     android:id="@+id/nextHourTemp6"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="0°C" />
+                    android:text="@string/default_temperature" />
 
 
 
@@ -190,42 +193,42 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="5 µg/m³" />
+                    android:text="@string/default_pollution" />
 
                 <TextView
                     android:id="@+id/nextHourPoll2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="5 µg/m³" />
+                    android:text="@string/default_pollution" />
 
                 <TextView
                     android:id="@+id/nextHourPoll3"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="5 µg/m³" />
+                    android:text="@string/default_pollution" />
 
                 <TextView
                     android:id="@+id/nextHourPoll4"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="5 µg/m³" />
+                    android:text="@string/default_pollution" />
 
                 <TextView
                     android:id="@+id/nextHourPoll5"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="5 µg/m³" />
+                    android:text="@string/default_pollution" />
 
                 <TextView
                     android:id="@+id/nextHourPoll6"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="5 µg/m³" />
+                    android:text="@string/default_pollution" />
 
 
 
@@ -240,42 +243,42 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="5 km/h" />
+                    android:text="@string/default_wind" />
 
                 <TextView
                     android:id="@+id/nextHourWind2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="5 km/h" />
+                    android:text="@string/default_wind" />
 
                 <TextView
                     android:id="@+id/nextHourWind3"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="5 km/h" />
+                    android:text="@string/default_wind" />
 
                 <TextView
                     android:id="@+id/nextHourWind4"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="5 km/h" />
+                    android:text="@string/default_wind" />
 
                 <TextView
                     android:id="@+id/nextHourWind5"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="5 km/h" />
+                    android:text="@string/default_wind" />
 
                 <TextView
                     android:id="@+id/nextHourWind6"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="5 km/h" />
+                    android:text="@string/default_wind" />
 
 
 
@@ -313,7 +316,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Settings" />
+                android:text="@string/settings" />
 
         </LinearLayout>
 

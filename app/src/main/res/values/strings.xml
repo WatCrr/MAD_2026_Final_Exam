@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">MAD_2026_Final_Exam</string>
+
+    <string name="default_temperature">T°C</string>
+    <string name="default_wind">Q km/h</string>
+    <string name="default_pollution">P µg/m³</string>
+    <string name="default_time">HH:MM</string>
+
+    <string name="apparent_temperature">Apparent</string>
+    <string name="air_quality">Air Quality</string>
+    <string name="wind_speed">Wind Speed</string>
+
+    <string name="settings">Settings</string>
+
 </resources>
