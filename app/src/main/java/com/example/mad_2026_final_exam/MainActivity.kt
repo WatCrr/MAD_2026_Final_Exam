@@ -7,8 +7,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.content.Intent
+import android.view.View
 import android.widget.TextView
 import androidx.lifecycle.lifecycleScope
+import androidx.transition.Visibility
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.time.LocalDateTime
@@ -67,15 +69,23 @@ class MainActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.curWindView).text = "${hourWeather[currentI].windSpeed} km/h"
 
         for (i in (currentI + 1).rangeTo(min(currentI + 6,hourWeather.size - 1))) {
-            findViewById<TextView>(
-                resources.getIdentifier("nextHourHour$i", "id", packageName)
-            ).text = hourWeather[i].time.hour.toString()
-            findViewById<TextView>(
-                resources.getIdentifier("nextHourTemp$i", "id", packageName)
-            ).text = "${hourWeather[i].temperature}°C"
-            findViewById<TextView>(
-                resources.getIdentifier("nextHourWind$i", "id", packageName)
-            ).text = "${hourWeather[i].windSpeed} km/h"
+            val hourView = findViewById<TextView>(
+                resources.getIdentifier("nextHourHour${i - currentI}", "id", packageName)
+            )
+            val temperatureView = findViewById<TextView>(
+                resources.getIdentifier("nextHourTemp${i - currentI}", "id", packageName)
+            )
+            val windView = findViewById<TextView>(
+                resources.getIdentifier("nextHourWind${i - currentI}", "id", packageName)
+            )
+
+            hourView.text = hourWeather[i].time.hour.toString()
+            temperatureView.text = "${hourWeather[i].temperature}°C"
+            windView.text = "${hourWeather[i].windSpeed} km/h"
+
+            hourView.visibility = View.VISIBLE
+            temperatureView.visibility = View.VISIBLE
+            windView.visibility = View.VISIBLE
         }
     }
 

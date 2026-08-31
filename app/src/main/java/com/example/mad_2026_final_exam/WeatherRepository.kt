@@ -61,7 +61,7 @@ class WeatherRepository {
                 val dayWeatherArray = Array(dateArray.length()) {
                     i: Int ->
                     DayWeather(
-                        LocalDate.parse(dateArray.getString(i)).atStartOfDay(),
+                        LocalDate.parse(dateArray.getString(i)),
                         minTemperatureArray.getDouble(i),
                         maxTemperatureArray.getDouble(i))
                 }

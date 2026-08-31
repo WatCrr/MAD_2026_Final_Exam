@@ -1,8 +1,8 @@
 package com.example.mad_2026_final_exam
 
-import java.time.LocalDateTime
+import java.time.LocalDate
 
-data class DayWeather(val time: LocalDateTime,
+data class DayWeather(val time: LocalDate,
                       val minTemperature: Double,
                       val maxTemperature: Double) {
 
