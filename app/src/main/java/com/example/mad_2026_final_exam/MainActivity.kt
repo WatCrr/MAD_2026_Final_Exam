@@ -7,9 +7,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.content.Intent
+import android.widget.TextView
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import java.time.LocalDateTime
+import kotlin.math.max
+import kotlin.math.min
 
 class MainActivity : AppCompatActivity() {
 
@@ -29,25 +33,50 @@ class MainActivity : AppCompatActivity() {
             startActivity(settingsIntent)
         }
 
+        //TODO: Make automatic
         val tempButton = findViewById<Button>(R.id.button)
         tempButton.setOnClickListener {
             val weather = WeatherRepository()
             lifecycleScope.launch(Dispatchers.IO) {
-                val result = weather.getWeather(44.8078,20.42294).getOrNull()
-                if (result == null) {
-                    println(null)
+                val result = weather.getWeather(44.8078,20.42294)
+                if (result.isSuccess) {
+                    val resultPair = result.getOrNull()
+                    if (resultPair != null) {
+                        lifecycleScope.launch(Dispatchers.Main) {
+                            updateHourly(resultPair.first)
+                        }
+                    }
                 }
                 else {
-                    for (hour in result.first) {
-                        println(hour)
-                    }
-                    for (day in result.second) {
-                        println(day)
-                    }
+                    println(result.exceptionOrNull())
                 }
             }
         }
 
+    }
+
+    private fun updateHourly(hourWeather: Array<HourWeather>) {
+        val now = LocalDateTime.now()
+
+        //current
+        //TODO: Replace with interpolation search
+        val currentI = 0
+
+        findViewById<TextView>(R.id.curTempView).text = "${hourWeather[currentI].temperature}°C"
+        findViewById<TextView>(R.id.curAppTempView).text = "${hourWeather[currentI].apparentTemperature}°C"
+        findViewById<TextView>(R.id.curWindView).text = "${hourWeather[currentI].windSpeed} km/h"
+
+        for (i in (currentI + 1).rangeTo(min(currentI + 6,hourWeather.size - 1))) {
+            findViewById<TextView>(
+                resources.getIdentifier("nextHourHour$i", "id", packageName)
+            ).text = hourWeather[i].time.hour.toString()
+            findViewById<TextView>(
+                resources.getIdentifier("nextHourTemp$i", "id", packageName)
+            ).text = "${hourWeather[i].temperature}°C"
+            findViewById<TextView>(
+                resources.getIdentifier("nextHourWind$i", "id", packageName)
+            ).text = "${hourWeather[i].windSpeed} km/h"
+        }
     }
 
 

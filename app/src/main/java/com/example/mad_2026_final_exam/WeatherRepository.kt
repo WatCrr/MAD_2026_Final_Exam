@@ -7,6 +7,7 @@ import java.io.BufferedReader
 import java.net.HttpURLConnection
 import java.net.URL
 import java.time.LocalDateTime
+import java.time.LocalDate
 
 class WeatherRepository {
     suspend fun getWeather( latitude: Double, longitude: Double):
@@ -17,7 +18,7 @@ class WeatherRepository {
         withContext(Dispatchers.IO) {
             try {
                 val url =
-                    "https://api.open-meteo.com/v1/forecast?latitude=$latitude&longitude=$longitude&daily=temperature_2m_min,temperature_2m_max&hourly=temperature_2m,apparent_temperature,wind_speed_10m"
+                    "https://api.open-meteo.com/v1/forecast?latitude=$latitude&longitude=$longitude&daily=temperature_2m_min,temperature_2m_max&hourly=temperature_2m,apparent_temperature,wind_speed_10m&timezone=auto"
                 val connection = URL(url).openConnection() as HttpURLConnection
 
                 connection.requestMethod = "GET"
@@ -60,7 +61,7 @@ class WeatherRepository {
                 val dayWeatherArray = Array(dateArray.length()) {
                     i: Int ->
                     DayWeather(
-                        LocalDateTime.parse(dateArray.getString(i)),
+                        LocalDate.parse(dateArray.getString(i)).atStartOfDay(),
                         minTemperatureArray.getDouble(i),
                         maxTemperatureArray.getDouble(i))
                 }
