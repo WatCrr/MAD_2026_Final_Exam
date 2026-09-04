@@ -7,13 +7,17 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.content.Intent
+import android.view.LayoutInflater
 import android.view.View
+import android.widget.TableLayout
 import android.widget.TextView
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.time.LocalDateTime
 import java.time.Duration
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 import kotlin.math.min
 
 class MainActivity : AppCompatActivity() {
@@ -45,6 +49,7 @@ class MainActivity : AppCompatActivity() {
                     if (resultPair != null) {
                         lifecycleScope.launch(Dispatchers.Main) {
                             updateHourly(resultPair.first)
+                            updateDaily(resultPair.second)
                         }
                     }
                 }
@@ -57,10 +62,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateHourly(hourWeather: Array<HourWeather>) {
-        val now = LocalDateTime.now()
-
-        //current
-        val currentI = Duration.between(hourWeather[0].time, now).toHours().toInt()
+        val currentI = Duration.between(hourWeather[0].time, LocalDateTime.now()).toHours().toInt()
 
         findViewById<TextView>(R.id.curTempView).text = "${hourWeather[currentI].temperature}°C"
         findViewById<TextView>(R.id.curAppTempView).text = "${hourWeather[currentI].apparentTemperature}°C"
@@ -84,6 +86,24 @@ class MainActivity : AppCompatActivity() {
             hourView.visibility = View.VISIBLE
             temperatureView.visibility = View.VISIBLE
             windView.visibility = View.VISIBLE
+        }
+    }
+
+    private fun updateDaily(dayWeather: Array<DayWeather>) {
+        val dayWeatherTable = findViewById<TableLayout>(R.id.dayWeatherTable)
+        dayWeatherTable.removeAllViews()
+
+        val inflater = LayoutInflater.from(this)
+
+        val currentI = ChronoUnit.DAYS.between(dayWeather[0].time, LocalDate.now()).toInt()
+        for (i in currentI.rangeTo(min(currentI + 7, dayWeather.size - 1))) {
+            val dayWeatherRow = inflater.inflate(R.layout.day_weather_row, dayWeatherTable, false)
+
+            dayWeatherRow.findViewById<TextView>(R.id.dayName).text = dayWeather[i].time.dayOfWeek.name
+            dayWeatherRow.findViewById<TextView>(R.id.dayMinTemp).text = "${dayWeather[i].minTemperature}°C"
+            dayWeatherRow.findViewById<TextView>(R.id.dayMaxTemp).text = "${dayWeather[i].maxTemperature}°C"
+
+            dayWeatherTable.addView(dayWeatherRow)
         }
     }
 

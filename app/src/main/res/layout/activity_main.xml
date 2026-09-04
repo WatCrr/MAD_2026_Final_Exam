@@ -315,61 +315,10 @@
             android:layout_height="469dp">
 
             <TableLayout
+                android:id="@+id/dayWeatherTable"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="2sp">
-
-                <TableRow
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:visibility="visible">
-
-                    <TextView
-                        android:id="@+id/nextDayDay1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="0.5"
-                        android:text="@string/default_day" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="horizontal" >
-
-                        <TextView
-                            android:id="@+id/nextDayMinTemp1"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="@string/default_temperature" />
-
-
-                        <TextView
-                            android:id="@+id/nextDayMaxTemp1"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="@string/default_temperature" />
-
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/nextDayPoll1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/default_pollution" />
-
-                    <TextView
-                        android:id="@+id/nextDayWind1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/default_wind" />
-
-
-                </TableRow>
 
             </TableLayout>
 
