@@ -1,5 +1,6 @@
 package com.example.mad_2026_final_exam
 
+import android.Manifest
 import android.os.Bundle
 import android.widget.Button
 import androidx.activity.enableEdgeToEdge
@@ -7,11 +8,17 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.location.Location
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.TableLayout
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.tasks.Task
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.time.LocalDateTime
@@ -21,6 +28,8 @@ import java.time.temporal.ChronoUnit
 import kotlin.math.min
 
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var fusedLocationClient: FusedLocationProviderClient
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,24 +47,43 @@ class MainActivity : AppCompatActivity() {
             startActivity(settingsIntent)
         }
 
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
+
         //TODO: Make automatic
         val tempButton = findViewById<Button>(R.id.button)
         tempButton.setOnClickListener {
-            val weather = WeatherRepository()
             lifecycleScope.launch(Dispatchers.IO) {
-                val result = weather.getWeather(44.8078,20.42294)
-                if (result.isSuccess) {
-                    val resultPair = result.getOrNull()
-                    if (resultPair != null) {
-                        lifecycleScope.launch(Dispatchers.Main) {
-                            updateHourly(resultPair.first)
-                            updateDaily(resultPair.second)
+
+                val permissionCheck = ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.ACCESS_COARSE_LOCATION)
+                if (permissionCheck == PackageManager.PERMISSION_GRANTED) {
+
+                        fusedLocationClient.lastLocation.addOnSuccessListener { location ->
+                            if (location != null) {
+
+                                lifecycleScope.launch(Dispatchers.IO) {
+                                    val resultWeather = WeatherRepository().getWeather(location.latitude, location.longitude)
+                                    if (resultWeather.isSuccess) {
+                                        val resultPair = resultWeather.getOrNull()
+                                        if (resultPair != null) {
+                                            lifecycleScope.launch(Dispatchers.Main) {
+                                                updateHourly(resultPair.first)
+                                                updateDaily(resultPair.second)
+                                            }
+                                        }
+                                    } else {
+                                        println(resultWeather.exceptionOrNull())
+                                    }
+                                }
+
+                            } else {
+                                println("Location is null")
+                            }
+                        }.addOnFailureListener { exception ->
+                            println("Failed to get location: ${exception.message}")
                         }
-                    }
+
                 }
-                else {
-                    println(result.exceptionOrNull())
-                }
+                //TODO: ELSE
             }
         }
 
@@ -81,7 +109,7 @@ class MainActivity : AppCompatActivity() {
 
             hourView.text = hourWeather[i].time.hour.toString()
             temperatureView.text = "${hourWeather[i].temperature}°C"
-            windView.text = "${hourWeather[i].windSpeed} km/h"
+            windView.text = "${hourWeather[i].windSpeed}km/h"
 
             hourView.visibility = View.VISIBLE
             temperatureView.visibility = View.VISIBLE
