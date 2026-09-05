@@ -14,4 +14,17 @@
 
     <string name="settings">Settings</string>
 
+    <string name="save_return">Save and Go Back</string>
+    <string name="cancel_return">Cancel and Go Back</string>
+
+    <string name="celsius">°C</string>
+    <string name="fahrenheit">°F</string>
+
+    <string name="kmph">kilometers per hour</string>
+    <string name="miph">miles per hour</string>
+
+    <string name="temp_unit">Temperature units of measurement</string>
+    <string name="wind_unit">Wind units of measurement</string>
+    <string name="days_to_show">How many days to show</string>
+
 </resources>

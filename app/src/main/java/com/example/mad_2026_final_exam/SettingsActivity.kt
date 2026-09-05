@@ -18,7 +18,7 @@ class SettingsActivity : AppCompatActivity() {
             insets
         }
 
-        val toSettingsButton = findViewById<Button>(R.id.toMain)
+        val toSettingsButton = findViewById<Button>(R.id.cancelButton)
         toSettingsButton.setOnClickListener {
             finish()
         }

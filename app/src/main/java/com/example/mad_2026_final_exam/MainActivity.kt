@@ -9,7 +9,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.location.Location
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.TableLayout
@@ -18,7 +17,6 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
-import com.google.android.gms.tasks.Task
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.time.LocalDateTime
@@ -49,44 +47,50 @@ class MainActivity : AppCompatActivity() {
 
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
 
-        //TODO: Make automatic
-        val tempButton = findViewById<Button>(R.id.button)
-        tempButton.setOnClickListener {
-            lifecycleScope.launch(Dispatchers.IO) {
+        updateWeather()
 
-                val permissionCheck = ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.ACCESS_COARSE_LOCATION)
-                if (permissionCheck == PackageManager.PERMISSION_GRANTED) {
-
-                        fusedLocationClient.lastLocation.addOnSuccessListener { location ->
-                            if (location != null) {
-
-                                lifecycleScope.launch(Dispatchers.IO) {
-                                    val resultWeather = WeatherRepository().getWeather(location.latitude, location.longitude)
-                                    if (resultWeather.isSuccess) {
-                                        val resultPair = resultWeather.getOrNull()
-                                        if (resultPair != null) {
-                                            lifecycleScope.launch(Dispatchers.Main) {
-                                                updateHourly(resultPair.first)
-                                                updateDaily(resultPair.second)
-                                            }
-                                        }
-                                    } else {
-                                        println(resultWeather.exceptionOrNull())
-                                    }
-                                }
-
-                            } else {
-                                println("Location is null")
-                            }
-                        }.addOnFailureListener { exception ->
-                            println("Failed to get location: ${exception.message}")
-                        }
-
-                }
-                //TODO: ELSE
-            }
+        //
+        val updateButton = findViewById<Button>(R.id.button)
+        updateButton.setOnClickListener {
+            updateWeather()
         }
 
+    }
+
+    private fun updateWeather() {
+        lifecycleScope.launch(Dispatchers.IO) {
+
+            val permissionCheck = ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.ACCESS_COARSE_LOCATION)
+            if (permissionCheck == PackageManager.PERMISSION_GRANTED) {
+
+                fusedLocationClient.lastLocation.addOnSuccessListener { location ->
+                    if (location != null) {
+
+                        lifecycleScope.launch(Dispatchers.IO) {
+                            val resultWeather = WeatherRepository().getWeather(location.latitude, location.longitude)
+                            if (resultWeather.isSuccess) {
+                                val resultPair = resultWeather.getOrNull()
+                                if (resultPair != null) {
+                                    lifecycleScope.launch(Dispatchers.Main) {
+                                        updateHourly(resultPair.first)
+                                        updateDaily(resultPair.second)
+                                    }
+                                }
+                            } else {
+                                println(resultWeather.exceptionOrNull())
+                            }
+                        }
+
+                    } else {
+                        println("Location is null")
+                    }
+                }.addOnFailureListener { exception ->
+                    println("Failed to get location: ${exception.message}")
+                }
+
+            }
+            //TODO: ELSE
+        }
     }
 
     private fun updateHourly(hourWeather: Array<HourWeather>) {
