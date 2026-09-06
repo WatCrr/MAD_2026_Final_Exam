@@ -18,7 +18,16 @@ class WeatherRepository {
         withContext(Dispatchers.IO) {
             try {
                 val url =
-                    "https://api.open-meteo.com/v1/forecast?latitude=$latitude&longitude=$longitude&daily=temperature_2m_min,temperature_2m_max&hourly=temperature_2m,apparent_temperature,wind_speed_10m&timezone=auto"
+                    "https://api.open-meteo.com/v1/forecast?" +
+                            "latitude=$latitude" +
+                            "&longitude=$longitude" +
+                            "&daily=temperature_2m_min," +
+                                "temperature_2m_max" +
+                            "&hourly=temperature_2m," +
+                                "apparent_temperature," +
+                                "wind_speed_10m" +
+                            "&timezone=auto" +
+                            "&forecast_days=16"
                 val connection = URL(url).openConnection() as HttpURLConnection
 
                 connection.requestMethod = "GET"
