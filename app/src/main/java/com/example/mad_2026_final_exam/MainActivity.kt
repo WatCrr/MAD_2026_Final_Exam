@@ -17,7 +17,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
-import androidx.navigationevent.NavigationEventDispatcher
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
@@ -57,7 +56,7 @@ class MainActivity : AppCompatActivity() {
         preferences = Preferences(this)
 
         //
-        val updateButton = findViewById<Button>(R.id.button)
+        val updateButton = findViewById<Button>(R.id.refreshButton)
         updateButton.setOnClickListener {
             updateWeather()
         }
