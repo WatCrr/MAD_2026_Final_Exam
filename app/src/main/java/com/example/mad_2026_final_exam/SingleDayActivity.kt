@@ -41,11 +41,13 @@ class SingleDayActivity : AppCompatActivity() {
                     hoursBox.removeAllViews()
 
                     findViewById<TextView>(R.id.dayNameView).text =
-                        "${dayData[0].time.dayOfWeek.name}, ${dayData[0].time.dayOfMonth.toString()} of ${dayData[0].time.month.name}"
+                        "${dayData[0].time.dayOfWeek.name.lowercase().replaceFirstChar { it.titlecase() }}, " +
+                        "${dayData[0].time.dayOfMonth} of " +
+                        "${dayData[0].time.month.name.lowercase().replaceFirstChar { it.titlecase() }}"
                     for (hourWeather in dayData) {
                         val hourColumn = inflater.inflate(R.layout.hour_column, hoursBox, false)
 
-                        hourColumn.findViewById<TextView>(R.id.timeView).text = hourWeather.time.hour.toString()
+                        hourColumn.findViewById<TextView>(R.id.timeView).text = "${hourWeather.time.hour}:00"
 
                         if (impTemperature) {
                             hourColumn.findViewById<TextView>(R.id.tempView).text =

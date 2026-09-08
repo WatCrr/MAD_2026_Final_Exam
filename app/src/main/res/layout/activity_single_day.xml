@@ -18,14 +18,14 @@
             android:id="@+id/dayNameView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/default_day"
             android:padding="2sp"
+            android:text="@string/default_day"
             android:textSize="20sp" />
 
         <com.google.android.flexbox.FlexboxLayout
             android:id="@+id/hoursBox"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="585dp"
             app:alignContent="stretch"
             app:alignItems="stretch"
             app:flexWrap="wrap">

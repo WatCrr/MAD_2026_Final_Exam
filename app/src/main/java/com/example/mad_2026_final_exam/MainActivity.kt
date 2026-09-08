@@ -65,6 +65,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        val now = LocalDateTime.now()
+        findViewById<TextView>(R.id.curDayNameVIew).text =
+            "${now.dayOfWeek.name.lowercase().replaceFirstChar { it.titlecase() }}, " +
+            "${now.month.name.lowercase().replaceFirstChar { it.titlecase() }} ${now.dayOfMonth}"
 
         updateWeather()
     }
@@ -167,7 +171,7 @@ class MainActivity : AppCompatActivity() {
                                                     )
                                                 )
 
-                                                hourView.text = hourWeather[i].time.hour.toString()
+                                                hourView.text = "${hourWeather[i].time.hour}:00"
                                                 if (impTemperature) {
                                                     temperatureView.text =
                                                         String.format(
@@ -225,7 +229,9 @@ class MainActivity : AppCompatActivity() {
                                                 )
 
                                                 dayWeatherRow.findViewById<TextView>(R.id.dayName).text =
-                                                    dayWeather[i].time.dayOfWeek.name
+                                                    "${dayWeather[i].time.dayOfWeek.name.lowercase().replaceFirstChar { it.titlecase() }}, " +
+                                                    "${dayWeather[i].time.month.name.lowercase().replaceFirstChar { it.titlecase() }} " +
+                                                    "${dayWeather[i].time.dayOfMonth}"
 
                                                 if (impTemperature) {
                                                     dayWeatherRow.findViewById<TextView>(R.id.dayMinTemp).text =
@@ -252,7 +258,7 @@ class MainActivity : AppCompatActivity() {
                                                 }
 
                                                 dayWeatherRow.setOnClickListener {
-                                                    if (i * 24 < hourWeather.size && i * 24 + 24 < hourWeather.size) {
+                                                    if (i * 24 < hourWeather.size && i * 24 + 24 <= hourWeather.size) {
                                                         val singleDayActivityIntent = Intent(
                                                             this@MainActivity,
                                                             SingleDayActivity::class.java
@@ -282,8 +288,12 @@ class MainActivity : AppCompatActivity() {
                                             println(hourWeather)
                                             println(dayWeather)
 
-                                            Toast.makeText(this@MainActivity, "Not enough data to display",
-                                                Toast.LENGTH_LONG).show()
+                                            lifecycleScope.launch(Dispatchers.Main) {
+                                                Toast.makeText(
+                                                    this@MainActivity, "Not enough data to display",
+                                                    Toast.LENGTH_LONG
+                                                ).show()
+                                            }
                                         }
                                     }
                                 }
@@ -291,8 +301,10 @@ class MainActivity : AppCompatActivity() {
                             } else {
                                 println(resultWeather.exceptionOrNull())
 
-                                Toast.makeText(this@MainActivity, "Failed to get weather",
-                                    Toast.LENGTH_LONG).show()
+                                lifecycleScope.launch(Dispatchers.Main) {
+                                    Toast.makeText(this@MainActivity, "Failed to get weather",
+                                        Toast.LENGTH_LONG).show()
+                                }
                             }
                         }
 

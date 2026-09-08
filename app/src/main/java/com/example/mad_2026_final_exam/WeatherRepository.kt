@@ -14,8 +14,8 @@ import java.time.ZoneId
 class WeatherRepository {
     suspend fun getWeather( latitude: Double, longitude: Double):
             Result<
-                    Pair<Array<HourWeather>,
-                         Array<DayWeather>>
+                    Pair< Array<HourWeather>,
+                         Array<DayWeather> >
                   > =
         withContext(Dispatchers.IO) {
             try {
@@ -36,18 +36,14 @@ class WeatherRepository {
 
                 connection.requestMethod = "GET"
 
-                connection.connectTimeout = 5000 // Time allowed to establish the connection
-                connection.readTimeout = 5000    // Time allowed to read the incoming data
+                connection.connectTimeout = 5000
+                connection.readTimeout = 5000
 
-                // Read the response stream.
-                // The .use() block ensures that the BufferedReader (and underlying stream) is automatically
                 val response = JSONObject( connection.inputStream
                     .bufferedReader()
                     .use(BufferedReader::readText) )
 
                 connection.disconnect()
-
-                // Parse the raw JSON string into a Kotlin object
 
                 val hourlyForecast = response.getJSONObject("hourly")
 

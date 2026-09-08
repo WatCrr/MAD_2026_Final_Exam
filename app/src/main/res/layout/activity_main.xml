@@ -16,6 +16,15 @@
         tools:layout_editor_absoluteY="1dp">
 
         <TextView
+            android:id="@+id/curDayNameVIew"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="2sp"
+            android:text="@string/default_day"
+            android:textAlignment="textStart"
+            android:textSize="20sp" />
+
+        <TextView
             android:id="@+id/curTempView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
