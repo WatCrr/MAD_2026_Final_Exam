@@ -13,6 +13,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.TableLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -55,7 +56,6 @@ class MainActivity : AppCompatActivity() {
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
         preferences = Preferences(this)
 
-        //
         val updateButton = findViewById<Button>(R.id.refreshButton)
         updateButton.setOnClickListener {
             updateWeather()
@@ -95,121 +95,222 @@ class MainActivity : AppCompatActivity() {
                                         val dayWeather = resultPair.second
 
                                         //Current
-                                        val currentHourI = Duration.between(hourWeather[0].time, LocalDateTime.now()).toHours().toInt()
+                                        val currentHourI =
+                                            Duration.between(hourWeather[0].time, LocalDateTime.now()).toHours().toInt()
 
-                                        if (impTemperature) {
-                                            findViewById<TextView>(R.id.curTempView).text =
-                                                String.format("%.1f°F", hourWeather[currentHourI].temperature * 1.8 + 32)
-                                            findViewById<TextView>(R.id.curAppTempView).text =
-                                                String.format("%.1f°F", hourWeather[currentHourI].apparentTemperature * 1.8 + 32)
-                                        }
-                                        else {
-                                            findViewById<TextView>(R.id.curTempView).text =
-                                                String.format("%.1f°C", hourWeather[currentHourI].temperature)
-                                            findViewById<TextView>(R.id.curAppTempView).text =
-                                                String.format("%.1f°C", hourWeather[currentHourI].apparentTemperature)
-                                        }
+                                        if (currentHourI < hourWeather.size) {
 
-                                        if (impWindSpeed) {
-                                            findViewById<TextView>(R.id.curWindView).text =
-                                                String.format("%.1f mi/h", hourWeather[currentHourI].windSpeed * 0.62)
-                                        }
-                                        else {
-                                            findViewById<TextView>(R.id.curWindView).text =
-                                                String.format("%.1f km/h", hourWeather[currentHourI].windSpeed)
-                                        }
-
-                                        //Hourly
-                                        for (i in (currentHourI + 1).rangeTo(min(currentHourI + 6,hourWeather.size - 1))) {
-                                            val hourView = findViewById<TextView>(
-                                                resources.getIdentifier("nextHourHour${i - currentHourI}", "id", packageName)
-                                            )
-                                            val temperatureView = findViewById<TextView>(
-                                                resources.getIdentifier("nextHourTemp${i - currentHourI}", "id", packageName)
-                                            )
-                                            val windView = findViewById<TextView>(
-                                                resources.getIdentifier("nextHourWind${i - currentHourI}", "id", packageName)
-                                            )
-
-                                            hourView.text = hourWeather[i].time.hour.toString()
                                             if (impTemperature) {
-                                                temperatureView.text =
-                                                    String.format("%.1f°F", hourWeather[i].temperature * 1.8 + 32)
-                                            }
-                                            else {
-                                                temperatureView.text =
-                                                    String.format("%.1f°C", hourWeather[i].temperature)
+                                                findViewById<TextView>(R.id.curTempView).text =
+                                                    String.format(
+                                                        "%.1f°F",
+                                                        hourWeather[currentHourI].temperature * 1.8 + 32
+                                                    )
+                                                findViewById<TextView>(R.id.curAppTempView).text =
+                                                    String.format(
+                                                        "%.1f°F",
+                                                        hourWeather[currentHourI].apparentTemperature * 1.8 + 32
+                                                    )
+                                            } else {
+                                                findViewById<TextView>(R.id.curTempView).text =
+                                                    String.format(
+                                                        "%.1f°C",
+                                                        hourWeather[currentHourI].temperature
+                                                    )
+                                                findViewById<TextView>(R.id.curAppTempView).text =
+                                                    String.format(
+                                                        "%.1f°C",
+                                                        hourWeather[currentHourI].apparentTemperature
+                                                    )
                                             }
 
                                             if (impWindSpeed) {
-                                                windView.text =
-                                                    String.format("%.1f mi/h", hourWeather[i].windSpeed * 0.62)
-                                            }
-                                            else {
-                                                windView.text =
-                                                    String.format("%.1f km/h", hourWeather[i].windSpeed)
-                                            }
-
-                                            hourView.visibility = View.VISIBLE
-                                            temperatureView.visibility = View.VISIBLE
-                                            windView.visibility = View.VISIBLE
-                                        }
-
-                                        //Daily
-                                        val dayWeatherTable = findViewById<TableLayout>(R.id.dayWeatherTable)
-                                        dayWeatherTable.removeAllViews()
-
-                                        val inflater = LayoutInflater.from(this@MainActivity)
-
-                                        val currentDayI = ChronoUnit.DAYS.between(dayWeather[0].time, LocalDate.now()).toInt()
-                                        for (i in currentDayI.rangeTo(min(currentDayI + daysToShow, dayWeather.size - 1))) {
-                                            val dayWeatherRow = inflater.inflate(R.layout.day_weather_row, dayWeatherTable, false)
-
-                                            dayWeatherRow.findViewById<TextView>(R.id.dayName).text = dayWeather[i].time.dayOfWeek.name
-
-                                            if (impTemperature) {
-                                                dayWeatherRow.findViewById<TextView>(R.id.dayMinTemp).text =
-                                                    String.format("%.1f°F", dayWeather[i].minTemperature * 1.8 + 32)
-                                                dayWeatherRow.findViewById<TextView>(R.id.dayMaxTemp).text =
-                                                    String.format("%.1f°F", dayWeather[i].maxTemperature * 1.8 + 32)
-                                            }
-                                            else {
-                                                dayWeatherRow.findViewById<TextView>(R.id.dayMinTemp).text =
-                                                    String.format("%.1f°C", dayWeather[i].minTemperature)
-                                                dayWeatherRow.findViewById<TextView>(R.id.dayMaxTemp).text =
-                                                    String.format("%.1f°C", dayWeather[i].maxTemperature)
+                                                findViewById<TextView>(R.id.curWindView).text =
+                                                    String.format(
+                                                        "%.1f mi/h",
+                                                        hourWeather[currentHourI].windSpeed * 0.62
+                                                    )
+                                            } else {
+                                                findViewById<TextView>(R.id.curWindView).text =
+                                                    String.format(
+                                                        "%.1f km/h",
+                                                        hourWeather[currentHourI].windSpeed
+                                                    )
                                             }
 
-                                            dayWeatherRow.setOnClickListener {
-                                                val singleDayActivityIntent = Intent(
-                                                    this@MainActivity,
-                                                    SingleDayActivity::class.java)
-                                                singleDayActivityIntent.putExtra("dayData",
-                                                    ArrayList(hourWeather.slice((i * 24).until(i * 24 + 24)))
+                                            //Hourly
+                                            for (i in (currentHourI + 1).rangeTo(
+                                                min(
+                                                    currentHourI + 6,
+                                                    hourWeather.size - 1
+                                                )
+                                            )) {
+                                                val hourView = findViewById<TextView>(
+                                                    resources.getIdentifier(
+                                                        "nextHourHour${i - currentHourI}",
+                                                        "id",
+                                                        packageName
+                                                    )
+                                                )
+                                                val temperatureView = findViewById<TextView>(
+                                                    resources.getIdentifier(
+                                                        "nextHourTemp${i - currentHourI}",
+                                                        "id",
+                                                        packageName
+                                                    )
+                                                )
+                                                val windView = findViewById<TextView>(
+                                                    resources.getIdentifier(
+                                                        "nextHourWind${i - currentHourI}",
+                                                        "id",
+                                                        packageName
+                                                    )
                                                 )
 
-                                                startActivity(singleDayActivityIntent)
+                                                hourView.text = hourWeather[i].time.hour.toString()
+                                                if (impTemperature) {
+                                                    temperatureView.text =
+                                                        String.format(
+                                                            "%.1f°F",
+                                                            hourWeather[i].temperature * 1.8 + 32
+                                                        )
+                                                } else {
+                                                    temperatureView.text =
+                                                        String.format(
+                                                            "%.1f°C",
+                                                            hourWeather[i].temperature
+                                                        )
+                                                }
+
+                                                if (impWindSpeed) {
+                                                    windView.text =
+                                                        String.format(
+                                                            "%.1f mi/h",
+                                                            hourWeather[i].windSpeed * 0.62
+                                                        )
+                                                } else {
+                                                    windView.text =
+                                                        String.format(
+                                                            "%.1f km/h",
+                                                            hourWeather[i].windSpeed
+                                                        )
+                                                }
+
+                                                hourView.visibility = View.VISIBLE
+                                                temperatureView.visibility = View.VISIBLE
+                                                windView.visibility = View.VISIBLE
                                             }
 
-                                            dayWeatherTable.addView(dayWeatherRow)
+                                            //Daily
+                                            val dayWeatherTable =
+                                                findViewById<TableLayout>(R.id.dayWeatherTable)
+                                            dayWeatherTable.removeAllViews()
+
+                                            val inflater = LayoutInflater.from(this@MainActivity)
+
+                                            val currentDayI = ChronoUnit.DAYS.between(
+                                                dayWeather[0].time,
+                                                LocalDate.now()
+                                            ).toInt()
+                                            for (i in currentDayI.rangeTo(
+                                                min(
+                                                    currentDayI + daysToShow - 1,
+                                                    dayWeather.size - 1
+                                                )
+                                            )) {
+                                                val dayWeatherRow = inflater.inflate(
+                                                    R.layout.day_weather_row,
+                                                    dayWeatherTable,
+                                                    false
+                                                )
+
+                                                dayWeatherRow.findViewById<TextView>(R.id.dayName).text =
+                                                    dayWeather[i].time.dayOfWeek.name
+
+                                                if (impTemperature) {
+                                                    dayWeatherRow.findViewById<TextView>(R.id.dayMinTemp).text =
+                                                        String.format(
+                                                            "%.1f°F",
+                                                            dayWeather[i].minTemperature * 1.8 + 32
+                                                        )
+                                                    dayWeatherRow.findViewById<TextView>(R.id.dayMaxTemp).text =
+                                                        String.format(
+                                                            "%.1f°F",
+                                                            dayWeather[i].maxTemperature * 1.8 + 32
+                                                        )
+                                                } else {
+                                                    dayWeatherRow.findViewById<TextView>(R.id.dayMinTemp).text =
+                                                        String.format(
+                                                            "%.1f°C",
+                                                            dayWeather[i].minTemperature
+                                                        )
+                                                    dayWeatherRow.findViewById<TextView>(R.id.dayMaxTemp).text =
+                                                        String.format(
+                                                            "%.1f°C",
+                                                            dayWeather[i].maxTemperature
+                                                        )
+                                                }
+
+                                                dayWeatherRow.setOnClickListener {
+                                                    if (i * 24 < hourWeather.size && i * 24 + 24 < hourWeather.size) {
+                                                        val singleDayActivityIntent = Intent(
+                                                            this@MainActivity,
+                                                            SingleDayActivity::class.java
+                                                        )
+                                                        singleDayActivityIntent.putExtra("dayData",
+                                                            ArrayList(
+                                                                hourWeather.slice(
+                                                                    (i * 24).until(
+                                                                        i * 24 + 24
+                                                                    )
+                                                                )
+                                                            )
+                                                        )
+
+                                                        startActivity(singleDayActivityIntent)
+                                                    }
+                                                    else {
+                                                        Toast.makeText(this@MainActivity, "Not enough data to display",
+                                                            Toast.LENGTH_LONG).show()
+                                                    }
+                                                }
+
+                                                dayWeatherTable.addView(dayWeatherRow)
+                                            }
+                                        }
+                                        else {
+                                            println(hourWeather)
+                                            println(dayWeather)
+
+                                            Toast.makeText(this@MainActivity, "Not enough data to display",
+                                                Toast.LENGTH_LONG).show()
                                         }
                                     }
                                 }
 
                             } else {
                                 println(resultWeather.exceptionOrNull())
+
+                                Toast.makeText(this@MainActivity, "Failed to get weather",
+                                    Toast.LENGTH_LONG).show()
                             }
                         }
 
                     } else {
                         println("Location is null")
+
+                        Toast.makeText(this@MainActivity,
+                            "Please, check if your geolocation is working properly",
+                            Toast.LENGTH_LONG).show()
                     }
                 }.addOnFailureListener { exception ->
+                    Toast.makeText(this@MainActivity, "Failed to get location: ${exception.message}",
+                        Toast.LENGTH_LONG).show()
+
                     println("Failed to get location: ${exception.message}")
                 }
 
             }
-            //TODO: ELSE
             else if (ActivityCompat.shouldShowRequestPermissionRationale(
                     this@MainActivity, Manifest.permission.ACCESS_COARSE_LOCATION)) {
                 val dialogBuilder = AlertDialog.Builder(this@MainActivity)

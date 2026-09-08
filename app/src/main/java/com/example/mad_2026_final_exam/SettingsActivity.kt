@@ -70,9 +70,8 @@ class SettingsActivity : AppCompatActivity() {
 
             lifecycleScope.launch {
                 preferences.storePreferences(impTemperature, impSpeed, daysToShow)
+                finish()
             }
-
-            finish()
         }
     }
 }
