@@ -13,10 +13,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.TableLayout
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
+import androidx.navigationevent.NavigationEventDispatcher
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Priority
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -67,12 +71,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateWeather() {
-        lifecycleScope.launch(Dispatchers.IO) {
+        lifecycleScope.launch(Dispatchers.Main) {
 
-            val permissionCheck = ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.ACCESS_COARSE_LOCATION)
+            val permissionCheck = ContextCompat.checkSelfPermission(this@MainActivity,
+                Manifest.permission.ACCESS_FINE_LOCATION)
             if (permissionCheck == PackageManager.PERMISSION_GRANTED) {
 
-                fusedLocationClient.lastLocation.addOnSuccessListener { location ->
+                fusedLocationClient.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null).
+                addOnSuccessListener { location ->
                     if (location != null) {
 
                         lifecycleScope.launch(Dispatchers.IO) {
@@ -205,7 +211,48 @@ class MainActivity : AppCompatActivity() {
 
             }
             //TODO: ELSE
+            else if (ActivityCompat.shouldShowRequestPermissionRationale(
+                    this@MainActivity, Manifest.permission.ACCESS_COARSE_LOCATION)) {
+                val dialogBuilder = AlertDialog.Builder(this@MainActivity)
+                dialogBuilder.setTitle("Geolocation")
+                dialogBuilder.setMessage("This app needs access to geolocation to show weather relevant for you")
+
+                dialogBuilder.setPositiveButton("Proceed", { dialog, _ ->
+                    dialog.dismiss()
+                    requestPermissions(arrayOf(
+                        Manifest.permission.ACCESS_COARSE_LOCATION,
+                        Manifest.permission.ACCESS_FINE_LOCATION
+                    ), 1)
+                })
+
+                dialogBuilder.setNegativeButton("Cancel", { dialog, _ ->
+                    dialog.dismiss()
+                })
+
+                dialogBuilder.show()
+            }
+            else {
+                requestPermissions(arrayOf(
+                    Manifest.permission.ACCESS_COARSE_LOCATION,
+                    Manifest.permission.ACCESS_FINE_LOCATION
+                ), 1)
+            }
         }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
+        if (requestCode == 1) {
+           if ((grantResults.isNotEmpty() &&
+                       grantResults[0] == PackageManager.PERMISSION_GRANTED)) {
+               updateWeather()
+           }
+       }
     }
 
 }
