@@ -6,8 +6,10 @@ import org.json.JSONObject
 import java.io.BufferedReader
 import java.net.HttpURLConnection
 import java.net.URL
+import java.net.URLEncoder
 import java.time.LocalDateTime
 import java.time.LocalDate
+import java.time.ZoneId
 
 class WeatherRepository {
     suspend fun getWeather( latitude: Double, longitude: Double):
@@ -17,6 +19,8 @@ class WeatherRepository {
                   > =
         withContext(Dispatchers.IO) {
             try {
+                val timeZone = URLEncoder.encode(ZoneId.systemDefault().id, "UTF-8")
+
                 val url =
                     "https://api.open-meteo.com/v1/forecast?" +
                             "latitude=$latitude" +
@@ -26,8 +30,8 @@ class WeatherRepository {
                             "&hourly=temperature_2m," +
                                 "apparent_temperature," +
                                 "wind_speed_10m" +
-                            "&timezone=auto" +
-                            "&forecast_days=16"
+                            "&timezone=$timeZone" +
+                            "&forecast_days=14"
                 val connection = URL(url).openConnection() as HttpURLConnection
 
                 connection.requestMethod = "GET"

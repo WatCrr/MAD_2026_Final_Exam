@@ -16,6 +16,7 @@
 
     <string name="save_return">Save and Go Back</string>
     <string name="cancel_return">Cancel and Go Back</string>
+    <string name="go_back">Go Back</string>
 
     <string name="celsius">°C</string>
     <string name="fahrenheit">°F</string>

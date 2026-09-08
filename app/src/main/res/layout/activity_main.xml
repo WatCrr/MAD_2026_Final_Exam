@@ -42,12 +42,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/air_quality" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:text="@string/wind_speed" />
 
             </TableRow>
@@ -62,13 +56,6 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/default_temperature" />
-
-                <TextView
-                    android:id="@+id/curPollView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/default_pollution" />
 
                 <TextView
                     android:id="@+id/curWindView"
@@ -191,64 +178,6 @@
                     android:layout_weight="1"
                     android:visibility="invisible"
                     android:text="@string/default_temperature" />
-
-
-
-            </TableRow>
-
-            <TableRow
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <TextView
-                    android:id="@+id/nextHourPoll1"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:visibility="invisible"
-                    android:text="@string/default_pollution" />
-
-                <TextView
-                    android:id="@+id/nextHourPoll2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:visibility="invisible"
-                    android:text="@string/default_pollution" />
-
-                <TextView
-                    android:id="@+id/nextHourPoll3"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:visibility="invisible"
-                    android:text="@string/default_pollution" />
-
-                <TextView
-                    android:id="@+id/nextHourPoll4"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:visibility="invisible"
-                    android:text="@string/default_pollution" />
-
-                <TextView
-                    android:id="@+id/nextHourPoll5"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:visibility="invisible"
-                    android:text="@string/default_pollution" />
-
-                <TextView
-                    android:id="@+id/nextHourPoll6"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:visibility="invisible"
-                    android:text="@string/default_pollution" />
-
-
 
             </TableRow>
 
