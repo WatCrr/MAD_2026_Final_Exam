@@ -12,6 +12,7 @@
         android:text="@string/default_time"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:textSize="12sp"
         android:padding="2sp"/>
 
     <TextView
@@ -19,6 +20,7 @@
         android:text="@string/default_temperature"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:textSize="12sp"
         android:padding="2sp"/>
 
     <TextView
@@ -26,6 +28,7 @@
         android:text="@string/default_wind"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:textSize="12sp"
         android:padding="2sp"/>
 
 

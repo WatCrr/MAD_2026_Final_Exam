@@ -179,65 +179,6 @@ class MainActivity : AppCompatActivity() {
                                                 }
 
                                                 hourlyView.addView(hourColumn)
-
-                                                /*
-                                                val hourView = findViewById<TextView>(
-                                                    resources.getIdentifier(
-                                                        "nextHourHour${i - currentHourI}",
-                                                        "id",
-                                                        packageName
-                                                    )
-                                                )
-                                                val temperatureView = findViewById<TextView>(
-                                                    resources.getIdentifier(
-                                                        "nextHourTemp${i - currentHourI}",
-                                                        "id",
-                                                        packageName
-                                                    )
-                                                )
-                                                val windView = findViewById<TextView>(
-                                                    resources.getIdentifier(
-                                                        "nextHourWind${i - currentHourI}",
-                                                        "id",
-                                                        packageName
-                                                    )
-                                                )
-
-
-                                                hourView.text = "${hourWeather[i].time.hour}:00"
-                                                if (impTemperature) {
-                                                    temperatureView.text =
-                                                        String.format(
-                                                            "%.1f°F",
-                                                            hourWeather[i].temperature * 1.8 + 32
-                                                        )
-                                                } else {
-                                                    temperatureView.text =
-                                                        String.format(
-                                                            "%.1f°C",
-                                                            hourWeather[i].temperature
-                                                        )
-                                                }
-
-                                                if (impWindSpeed) {
-                                                    windView.text =
-                                                        String.format(
-                                                            "%.1f mi/h",
-                                                            hourWeather[i].windSpeed * 0.62
-                                                        )
-                                                } else {
-                                                    windView.text =
-                                                        String.format(
-                                                            "%.1f km/h",
-                                                            hourWeather[i].windSpeed
-                                                        )
-                                                }
-
-                                                hourView.visibility = View.VISIBLE
-                                                temperatureView.visibility = View.VISIBLE
-                                                windView.visibility = View.VISIBLE
-
-                                                 */
                                             }
 
                                             //Daily
@@ -358,28 +299,35 @@ class MainActivity : AppCompatActivity() {
 
             }
             else if (ActivityCompat.shouldShowRequestPermissionRationale(
-                    this@MainActivity, Manifest.permission.ACCESS_COARSE_LOCATION)) {
+                    this@MainActivity, Manifest.permission.ACCESS_FINE_LOCATION)) {
                 val dialogBuilder = AlertDialog.Builder(this@MainActivity)
                 dialogBuilder.setTitle("Geolocation")
                 dialogBuilder.setMessage("This app needs access to geolocation to show weather relevant for you")
 
+                var proceed = false
+
                 dialogBuilder.setPositiveButton("Proceed", { dialog, _ ->
+                    proceed = true
                     dialog.dismiss()
-                    requestPermissions(arrayOf(
-                        Manifest.permission.ACCESS_COARSE_LOCATION,
-                        Manifest.permission.ACCESS_FINE_LOCATION
-                    ), 1)
                 })
 
                 dialogBuilder.setNegativeButton("Cancel", { dialog, _ ->
                     dialog.dismiss()
                 })
 
+                dialogBuilder.setOnDismissListener {
+                    if (proceed) {
+                        ActivityCompat.requestPermissions(
+                            this@MainActivity,
+                            arrayOf(Manifest.permission.ACCESS_FINE_LOCATION),
+                            1)
+                    }
+                }
+
                 dialogBuilder.show()
             }
             else {
                 requestPermissions(arrayOf(
-                    Manifest.permission.ACCESS_COARSE_LOCATION,
                     Manifest.permission.ACCESS_FINE_LOCATION
                 ), 1)
             }
