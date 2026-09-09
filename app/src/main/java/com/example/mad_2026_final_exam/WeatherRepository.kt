@@ -76,8 +76,6 @@ class WeatherRepository {
                 }
 
 
-
-                // Wrap the successfully parsed object in a Kotlin Result.success and return it
                 Result.success(Pair(hourWeatherArray, dayWeatherArray))
 
             } catch (e: Exception) {
