@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <TableRow xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:background="@drawable/border_background"
+    android:paddingHorizontal="5sp"
+    android:layout_marginVertical="1sp">
 
-    <TextView
+    <Button
         android:id="@+id/dayName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_weight="0.5"
+        android:minHeight="0sp"
+        android:minWidth="0sp"
+        android:padding="1sp"
+        android:layout_marginVertical="0sp"
         android:text="@string/default_day" />
 
     <TextView
@@ -15,7 +22,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:text="Min:" />
+        android:text="Min: "
+        android:textAlignment="textEnd" />
 
     <TextView
         android:id="@+id/dayMinTemp"
@@ -29,7 +37,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:text="Max:" />
+        android:text="Max: "
+        android:textAlignment="textEnd" />
 
     <TextView
         android:id="@+id/dayMaxTemp"

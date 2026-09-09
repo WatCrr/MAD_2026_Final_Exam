@@ -21,8 +21,9 @@
             android:layout_height="wrap_content"
             android:padding="2sp"
             android:text="@string/default_day"
-            android:textAlignment="textStart"
-            android:textSize="20sp" />
+            android:textAlignment="center"
+            android:textSize="20sp"
+            android:layout_margin="1sp"/>
 
         <TextView
             android:id="@+id/curTempView"
@@ -30,12 +31,15 @@
             android:layout_height="wrap_content"
             android:text="@string/default_temperature"
             android:textAlignment="center"
+            android:background="@drawable/border_background"
             android:textSize="70sp" />
 
         <TableLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="2sp">
+            android:padding="5sp"
+            android:layout_margin="1sp"
+            android:background="@drawable/border_background">
 
             <TableRow
                 android:layout_width="match_parent"
@@ -45,13 +49,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/apparent_temperature" />
+                    android:text="@string/apparent_temperature"
+                    android:textAlignment="viewStart" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/wind_speed" />
+                    android:text="@string/wind_speed"
+                    android:textAlignment="viewEnd" />
 
             </TableRow>
 
@@ -64,19 +70,30 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/default_temperature" />
+                    android:text="@string/default_temperature"
+                    android:textAlignment="viewStart" />
 
                 <TextView
                     android:id="@+id/curWindView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/default_wind" />
+                    android:text="@string/default_wind"
+                    android:textAlignment="viewEnd" />
 
             </TableRow>
 
         </TableLayout>
 
+        <LinearLayout
+            android:id="@+id/hourlyView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+        </LinearLayout>
+
+<!--
         <TableLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -247,10 +264,11 @@
             </TableRow>
 
         </TableLayout>
-
+-->
         <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="469dp">
+            android:layout_height="451dp"
+            android:paddingVertical="2sp">
 
             <TableLayout
                 android:id="@+id/dayWeatherTable"
